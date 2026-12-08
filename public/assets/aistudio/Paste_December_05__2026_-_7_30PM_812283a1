@@ -1,0 +1,896 @@
+OpenAPI таблицы artwork_likes проекта «My Shop». Ключи подставьте свои: <PUBLIC_API_KEY> — публичный ключ проекта (заголовок apikey), <USER_ACCESS_TOKEN> — токен вошедшего пользователя (заголовок Authorization: Bearer, его выдаёт POST /auth/login). Правила доступа к каждой операции описаны словами в description.
+
+{
+  "components": {
+    "schemas": {
+      "artwork_likes": {
+        "description": "Строка таблицы artwork_likes",
+        "properties": {
+          "artwork_id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "created_at": {
+            "description": "заполняется сервером: текущее время (default now())",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "description": "заполняется сервером: автонумерация; первичный ключ",
+            "format": "int64",
+            "type": "integer"
+          },
+          "user_id": {
+            "description": "заполняется сервером: id текущего пользователя (передавать не нужно)",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "artwork_likes_insert": {
+        "description": "Тело для создания строки в artwork_likes",
+        "properties": {
+          "artwork_id": {
+            "description": "обязательное поле",
+            "format": "int64",
+            "type": "integer"
+          },
+          "created_at": {
+            "description": "заполняется сервером: текущее время (default now()); необязательное",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "description": "заполняется сервером: автонумерация; первичный ключ; необязательное",
+            "format": "int64",
+            "type": "integer"
+          },
+          "user_id": {
+            "description": "заполняется сервером: id текущего пользователя (передавать не нужно); необязательное",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artwork_id"
+        ],
+        "type": "object"
+      },
+      "artwork_likes_update": {
+        "description": "Тело изменения: только те колонки, что меняются",
+        "properties": {
+          "artwork_id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "created_at": {
+            "description": "заполняется сервером: текущее время (default now())",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "description": "заполняется сервером: автонумерация; первичный ключ",
+            "format": "int64",
+            "type": "integer"
+          },
+          "user_id": {
+            "description": "заполняется сервером: id текущего пользователя (передавать не нужно)",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Error": {
+        "properties": {
+          "error": {
+            "description": "Короткое сообщение об ошибке.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apikey": {
+        "description": "Публичный ключ проекта (<PUBLIC_API_KEY>). Без токена пользователя запрос идёт от роли anon (гость).",
+        "in": "header",
+        "name": "apikey",
+        "type": "apiKey"
+      },
+      "userToken": {
+        "bearerFormat": "JWT",
+        "description": "Токен вошедшего пользователя (<USER_ACCESS_TOKEN>) из POST /auth/login. Вместе с apikey даёт роль authenticated.",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "REST-интерфейс, собранный из живой схемы базы. Ключи в этом описании — заглушки: <PUBLIC_API_KEY> — публичный ключ проекта (заголовок apikey), <USER_ACCESS_TOKEN> — токен вошедшего пользователя (заголовок Authorization: Bearer). Правила доступа у каждой операции описаны словами: кто может её выполнить и какие строки видит.",
+    "title": "API проекта My Shop",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/artwork_likes": {
+      "delete": {
+        "description": "Кто может: \n- Гость (только apikey, без входа): не может.\n- Вошедший пользователь (apikey + токен): может — только свои строки (user_id = auth.uid()).\n(Сервисный ключ eng_srv_… обходит эти правила — он только для вашего сервера.)\n\nОбязателен хотя бы один фильтр eq или in по существующей колонке (например ?id=eq.1) — без него 400. Ответ — {\"deleted\":N}.",
+        "operationId": "delete_artwork_likes",
+        "parameters": [
+          {
+            "description": "Фильтр по колонке id (bigint): оператор.значение, например eq.значение, in.(a,b), is.null.",
+            "in": "query",
+            "name": "id",
+            "required": false,
+            "schema": {
+              "example": "eq.value",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Фильтр по колонке artwork_id (bigint): оператор.значение, например eq.значение, in.(a,b), is.null.",
+            "in": "query",
+            "name": "artwork_id",
+            "required": false,
+            "schema": {
+              "example": "eq.value",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Фильтр по колонке user_id (uuid): оператор.значение, например eq.значение, in.(a,b), is.null.",
+            "in": "query",
+            "name": "user_id",
+            "required": false,
+            "schema": {
+              "example": "eq.value",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Фильтр по колонке created_at (timestamp with time zone): оператор.значение, например eq.значение, in.(a,b), is.null.",
+            "in": "query",
+            "name": "created_at",
+            "required": false,
+            "schema": {
+              "example": "eq.value",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "deleted": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Сколько строк удалено"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Нет фильтра eq/in: {\"error\":\"DELETE needs an eq or in filter on a real column (e.g. ?id=eq.1)…\"}"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Нет apikey, ключ неверный или токен пользователя недействителен: {\"error\":\"…\"}"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Таблица закрыта для этой роли или не существует (ответ один и тот же): {\"error\":\"not found\"}"
+          }
+        },
+        "summary": "Удалить строки",
+        "tags": [
+          "artwork_likes"
+        ],
+        "x-access": {
+          "anon": "не может",
+          "authenticated": "только свои строки (user_id = auth.uid())"
+        }
+      },
+      "get": {
+        "description": "Кто может: \n- Гость (только apikey, без входа): не может.\n- Вошедший пользователь (apikey + токен): может — только свои строки (user_id = auth.uid()).\n(Сервисный ключ eng_srv_… обходит эти правила — он только для вашего сервера.)\n\nФильтры — параметры с именем колонки в виде оператор.значение, например ?status=eq.new. Операторы: eq, neq, gt, gte, lt, lte, like, ilike, in (in.(a,b,c)), is (is.null, is.not_null, is.true, is.false), полнотекстовый поиск fts / plfts / wfts. Несколько фильтров соединяются через И; диапазон — один параметр дважды (?price=gte.10&price=lt.50). select — список колонок (select=id,name) или вложенные связанные таблицы по внешним ключам (select=*,author:authors(*)). order — колонка[.asc|.desc], через запятую для нескольких. По умолчанию 50 строк, максимум 1000. Заголовок Prefer: count=exact добавляет в ответ X-Total-Count и Content-Range.",
+        "operationId": "list_artwork_likes",
+        "parameters": [
+          {
+            "description": "Какие колонки вернуть, через запятую; «*» — все. Вложение связанной таблицы: select=*,author:authors(*).",
+            "in": "query",
+            "name": "select",
+            "required": false,
+            "schema": {
+              "default": "*",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Сортировка: колонка[.asc|.desc], несколько через запятую, например order=created_at.desc.",
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Сколько строк вернуть (по умолчанию 50, максимум 1000).",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 1000,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Сколько строк пропустить.",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "count=exact — вернуть общее число строк в заголовках X-Total-Count и Content-Range.",
+            "in": "header",
+            "name": "Prefer",
+            "required": false,
+            "schema": {
+              "example": "count=exact",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Фильтр по колонке id (bigint): оператор.значение, например eq.значение, in.(a,b), is.null.",
+            "in": "query",
+            "name": "id",
+            "required": false,
+            "schema": {
+              "example": "eq.value",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Фильтр по колонке artwork_id (bigint): оператор.значение, например eq.значение, in.(a,b), is.null.",
+            "in": "query",
+            "name": "artwork_id",
+            "required": false,
+            "schema": {
+              "example": "eq.value",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Фильтр по колонке user_id (uuid): оператор.значение, например eq.значение, in.(a,b), is.null.",
+            "in": "query",
+            "name": "user_id",
+            "required": false,
+            "schema": {
+              "example": "eq.value",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Фильтр по колонке created_at (timestamp with time zone): оператор.значение, например eq.значение, in.(a,b), is.null.",
+            "in": "query",
+            "name": "created_at",
+            "required": false,
+            "schema": {
+              "example": "eq.value",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/artwork_likes"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Массив строк"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Неизвестная колонка или оператор: {\"error\":\"unknown column in filter: x\"}"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Нет apikey, ключ неверный или токен пользователя недействителен: {\"error\":\"…\"}"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Таблица закрыта для этой роли или не существует (ответ один и тот же): {\"error\":\"not found\"}"
+          }
+        },
+        "summary": "Выбрать строки",
+        "tags": [
+          "artwork_likes"
+        ],
+        "x-access": {
+          "anon": "не может",
+          "authenticated": "только свои строки (user_id = auth.uid())"
+        }
+      },
+      "patch": {
+        "description": "Кто может: никто через публичный API (таблица закрыта для этой операции; доступ есть только у сервисного ключа и владельца).\n- Гость (только apikey, без входа): не может.\n- Вошедший пользователь (apikey + токен): не может.\n\nОбязателен хотя бы один фильтр eq или in по существующей колонке (например ?id=eq.1) — без него 400, чтобы не изменить всю таблицу. В теле только те колонки, что меняются. Ответ — массив изменённых строк; с Prefer: return=minimal — {\"updated\":N}.",
+        "operationId": "update_artwork_likes",
+        "parameters": [
+          {
+            "description": "return=minimal — не возвращать строки, ответ {\"updated\":N}.",
+            "in": "header",
+            "name": "Prefer",
+            "required": false,
+            "schema": {
+              "example": "return=minimal",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Фильтр по колонке id (bigint): оператор.значение, например eq.значение, in.(a,b), is.null.",
+            "in": "query",
+            "name": "id",
+            "required": false,
+            "schema": {
+              "example": "eq.value",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Фильтр по колонке artwork_id (bigint): оператор.значение, например eq.значение, in.(a,b), is.null.",
+            "in": "query",
+            "name": "artwork_id",
+            "required": false,
+            "schema": {
+              "example": "eq.value",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Фильтр по колонке user_id (uuid): оператор.значение, например eq.значение, in.(a,b), is.null.",
+            "in": "query",
+            "name": "user_id",
+            "required": false,
+            "schema": {
+              "example": "eq.value",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Фильтр по колонке created_at (timestamp with time zone): оператор.значение, например eq.значение, in.(a,b), is.null.",
+            "in": "query",
+            "name": "created_at",
+            "required": false,
+            "schema": {
+              "example": "eq.value",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/artwork_likes_update"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/artwork_likes"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Массив изменённых строк; с return=minimal — {\"updated\":N}"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Нет фильтра eq/in или значение не подходит: {\"error\":\"UPDATE needs an eq or in filter on a real column (e.g. ?id=eq.1)…\"}"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Нет apikey, ключ неверный или токен пользователя недействителен: {\"error\":\"…\"}"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Таблица закрыта для этой роли или не существует (ответ один и тот же): {\"error\":\"not found\"}"
+          }
+        },
+        "summary": "Изменить строки",
+        "tags": [
+          "artwork_likes"
+        ],
+        "x-access": {
+          "anon": "не может",
+          "authenticated": "не может"
+        }
+      },
+      "post": {
+        "description": "Кто может: \n- Гость (только apikey, без входа): не может.\n- Вошедший пользователь (apikey + токен): может — только от своего имени (user_id = auth.uid()).\n(Сервисный ключ eng_srv_… обходит эти правила — он только для вашего сервера.)\n\nОбязательные поля тела: artwork_id. Заполняются сервером, если не переданы: id, user_id, created_at.\n\nТело — один объект или массив объектов (массив записывается всё-или-ничего). Ответ 201: созданная строка (для массива — массив строк). С заголовком Prefer: return=minimal ответ — {\"inserted\":N}.",
+        "operationId": "insert_artwork_likes",
+        "parameters": [
+          {
+            "description": "return=minimal — не возвращать созданные строки, ответ {\"inserted\":N}.",
+            "in": "header",
+            "name": "Prefer",
+            "required": false,
+            "schema": {
+              "example": "return=minimal",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/artwork_likes_insert"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/artwork_likes_insert"
+                    },
+                    "type": "array"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/artwork_likes"
+                }
+              }
+            },
+            "description": "Созданная строка (массив строк, если в теле был массив); с return=minimal — {\"inserted\":N}"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Не хватает значения или оно не подходит: {\"error\":\"a value is missing or does not fit\"}"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Нет apikey, ключ неверный или токен пользователя недействителен: {\"error\":\"…\"}"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Таблица закрыта для этой роли или не существует (ответ один и тот же): {\"error\":\"not found\"}"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Нарушена уникальность или связь: {\"error\":\"already exists\"}"
+          }
+        },
+        "summary": "Создать строку (или несколько)",
+        "tags": [
+          "artwork_likes"
+        ],
+        "x-access": {
+          "anon": "не может",
+          "authenticated": "только от своего имени (user_id = auth.uid())"
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "apikey": []
+    },
+    {
+      "apikey": [],
+      "userToken": []
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://api.178-219-159-144.sslip.io/rest/v1"
+    }
+  ],
+  "x-engine-auth": {
+    "description": "Это не /rest/v1: пути ниже относительно https://api.178-219-159-144.sslip.io/auth. Во всех запросах нужен заголовок apikey: <PUBLIC_API_KEY>.",
+    "paths": {
+      "/auth/login": {
+        "post": {
+          "description": "Нужен заголовок apikey. В ответе access_token — его подставляют в Authorization: Bearer для закрытых таблиц. Если у пользователя включён второй фактор, вместо токенов придёт {\"mfa_required\":true,\"challenge\":\"…\"}.",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "description": "Только при регистрации: произвольные данные профиля (имя, телефон).",
+                      "type": "object"
+                    },
+                    "email": {
+                      "example": "user@example.com",
+                      "type": "string"
+                    },
+                    "password": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "email",
+                    "password"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "access_token": {
+                        "description": "Подставляйте в Authorization: Bearer",
+                        "type": "string"
+                      },
+                      "expires_in": {
+                        "description": "Секунд до конца жизни access_token",
+                        "type": "integer"
+                      },
+                      "refresh_token": {
+                        "description": "Для POST /auth/refresh",
+                        "type": "string"
+                      },
+                      "token_type": {
+                        "example": "Bearer",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Пара токенов"
+            },
+            "400": {
+              "description": "Неверный запрос"
+            },
+            "401": {
+              "description": "Нет ключа, неверный пароль или токен"
+            }
+          },
+          "security": [
+            {
+              "apikey": []
+            }
+          ],
+          "servers": [
+            {
+              "url": "https://api.178-219-159-144.sslip.io/auth"
+            }
+          ],
+          "summary": "Вход: получить токен"
+        }
+      },
+      "/auth/logout": {
+        "post": {
+          "description": "Гасит refresh_token. Ответ 204 без тела.",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "refresh_token": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "refresh_token"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "204": {
+              "description": "Готово"
+            }
+          },
+          "security": [
+            {
+              "apikey": []
+            }
+          ],
+          "servers": [
+            {
+              "url": "https://api.178-219-159-144.sslip.io/auth"
+            }
+          ],
+          "summary": "Выход"
+        }
+      },
+      "/auth/me": {
+        "get": {
+          "description": "Возвращает вошедшего пользователя по токену (apikey + Bearer).",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "email": {
+                        "type": "string"
+                      },
+                      "email_verified": {
+                        "type": "boolean"
+                      },
+                      "id": {
+                        "format": "uuid",
+                        "type": "string"
+                      },
+                      "phone": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Пользователь"
+            },
+            "400": {
+              "description": "Неверный запрос"
+            },
+            "401": {
+              "description": "Нет ключа, неверный пароль или токен"
+            }
+          },
+          "security": [
+            {
+              "apikey": [],
+              "userToken": []
+            }
+          ],
+          "servers": [
+            {
+              "url": "https://api.178-219-159-144.sslip.io/auth"
+            }
+          ],
+          "summary": "Текущий пользователь"
+        }
+      },
+      "/auth/refresh": {
+        "post": {
+          "description": "Обменивает refresh_token на новую пару токенов. Старый refresh_token после этого недействителен.",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "refresh_token": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "refresh_token"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "access_token": {
+                        "description": "Подставляйте в Authorization: Bearer",
+                        "type": "string"
+                      },
+                      "expires_in": {
+                        "description": "Секунд до конца жизни access_token",
+                        "type": "integer"
+                      },
+                      "refresh_token": {
+                        "description": "Для POST /auth/refresh",
+                        "type": "string"
+                      },
+                      "token_type": {
+                        "example": "Bearer",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Новая пара токенов"
+            },
+            "400": {
+              "description": "Неверный запрос"
+            },
+            "401": {
+              "description": "Нет ключа, неверный пароль или токен"
+            }
+          },
+          "security": [
+            {
+              "apikey": []
+            }
+          ],
+          "servers": [
+            {
+              "url": "https://api.178-219-159-144.sslip.io/auth"
+            }
+          ],
+          "summary": "Обновить токен"
+        }
+      },
+      "/auth/signup": {
+        "post": {
+          "description": "Создаёт пользователя проекта. Нужен заголовок apikey. Если в проекте включено подтверждение почты, вернётся 201 с описанием шага подтверждения, иначе — пара токенов.",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "description": "Только при регистрации: произвольные данные профиля (имя, телефон).",
+                      "type": "object"
+                    },
+                    "email": {
+                      "example": "user@example.com",
+                      "type": "string"
+                    },
+                    "password": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "email",
+                    "password"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Успех"
+            },
+            "400": {
+              "description": "Неверный запрос"
+            },
+            "401": {
+              "description": "Нет ключа, неверный пароль или токен"
+            }
+          },
+          "security": [
+            {
+              "apikey": []
+            }
+          ],
+          "servers": [
+            {
+              "url": "https://api.178-219-159-144.sslip.io/auth"
+            }
+          ],
+          "summary": "Регистрация"
+        }
+      }
+    }
+  }
+}

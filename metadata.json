@@ -1,0 +1,6 @@
+{
+  "name": "Elvit — Картины из войлока ручной работы",
+  "description": "Авторская галерея и интернет-магазин интерьерных картин из натуральной мериносовой шерсти ручной работы Elvit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
